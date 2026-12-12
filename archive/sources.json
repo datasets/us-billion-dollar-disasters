@@ -1,0 +1,18 @@
+{
+  "retrieved": "2026-12-12",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "events-US-1980-2024.csv",
+      "url": "https://www.ncei.noaa.gov/access/billions/events-US-1980-2024.csv",
+      "bytes": 36490,
+      "sha256": "fbe9bbcba93bd90e8e49aed9ca6f93869c5d136b1903ea00c50f8bc9ef36b976"
+    },
+    {
+      "name": "billions-home.html",
+      "url": "https://www.ncei.noaa.gov/access/billions/",
+      "bytes": 13445,
+      "sha256": "3aa14f49ab9de1525740ad3337ec1486f83f45ef38152012759b354548f1f4e4"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "name": "us-billion-dollar-disasters",
+  "title": "US Billion-Dollar Weather and Climate Disasters, 1980 to 2024",
+  "description": "Every US weather and climate disaster that cost at least $1 billion (in 2024 dollars) from 1980 to 2024, from NOAA: 403 events costing $2.9 trillion and 16,900 lives. The US had 27 in 2024, against three a year in the 1980s; hurricanes are a sixth of the events but half the cost.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "billion-dollar disasters",
+    "US weather disasters cost",
+    "NOAA billion dollar disasters",
+    "costliest hurricanes",
+    "hurricane damage cost",
+    "disaster costs over time",
+    "extreme weather US",
+    "climate disasters United States",
+    "wildfire cost",
+    "severe storms cost",
+    "Hurricane Helene cost",
+    "natural disasters per year"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (NOAA): public domain in the United States",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA National Centers for Environmental Information (NCEI), U.S. Billion-Dollar Weather and Climate Disasters (2025), DOI 10.25921/stkw-7w73: events file",
+      "path": "https://www.ncei.noaa.gov/access/billions/events-US-1980-2024.csv"
+    },
+    {
+      "title": "NOAA NCEI, U.S. Billion-Dollar Weather and Climate Disasters",
+      "path": "https://www.ncei.noaa.gov/access/billions/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "path": "data/events.csv",
+      "name": "events",
+      "title": "Billion-dollar disasters, one row per event, 1980 to 2024",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "name",
+          "start_date"
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Event name as NOAA gives it."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Disaster type in NOAA's classification.",
+            "constraints": {
+              "enum": [
+                "Drought",
+                "Flooding",
+                "Freeze",
+                "Severe Storm",
+                "Tropical Cyclone",
+                "Wildfire",
+                "Winter Storm"
+              ]
+            }
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "First day of the event."
+          },
+          {
+            "name": "end_date",
+            "type": "date",
+            "description": "Last day of the event."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year the event began."
+          },
+          {
+            "name": "cost_usd_m_cpi_adjusted",
+            "type": "number",
+            "description": "Estimated total cost (insured and uninsured losses), million US dollars adjusted by NOAA for inflation with the Consumer Price Index to 2024 dollars."
+          },
+          {
+            "name": "cost_usd_m_unadjusted",
+            "type": "number",
+            "description": "Estimated total cost in million dollars of the year of the event."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths NOAA attributes to the event."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/by-year.csv",
+      "name": "by-year",
+      "title": "Billion-dollar disasters per year: number, cost and deaths, 1980 to 2024",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "events",
+            "type": "integer",
+            "description": "Number of billion-dollar disasters that began in the year (0 in 1987)."
+          },
+          {
+            "name": "cost_usd_bn_cpi_adjusted",
+            "type": "number",
+            "description": "Total cost of those events, billion US dollars at 2024 prices (CPI-adjusted), 1 decimal."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths in those events."
+          },
+          {
+            "name": "drought_events",
+            "type": "integer",
+            "description": "Number of drought events."
+          },
+          {
+            "name": "flooding_events",
+            "type": "integer",
+            "description": "Number of flooding events."
+          },
+          {
+            "name": "freeze_events",
+            "type": "integer",
+            "description": "Number of freeze events."
+          },
+          {
+            "name": "severe_storm_events",
+            "type": "integer",
+            "description": "Number of severe storm events."
+          },
+          {
+            "name": "tropical_cyclone_events",
+            "type": "integer",
+            "description": "Number of tropical cyclone events."
+          },
+          {
+            "name": "wildfire_events",
+            "type": "integer",
+            "description": "Number of wildfire events."
+          },
+          {
+            "name": "winter_storm_events",
+            "type": "integer",
+            "description": "Number of winter storm events."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "events-per-year",
+      "title": "The US had 27 billion-dollar weather disasters in 2024, against three a year in the 1980s",
+      "description": "Number of US weather and climate disasters costing at least $1 billion in 2024 dollars, by year they began, 1980 to 2024 (NOAA). They averaged 3.3 a year in the 1980s and 23 a year in 2020-2024; 2023 and 2024 had 27 each.",
+      "resourceName": "by-year",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 40,
+        "x": {
+          "tickFormat": "d",
+          "label": null,
+          "ticks": [
+            1980,
+            1985,
+            1990,
+            1995,
+            2000,
+            2005,
+            2010,
+            2015,
+            2020,
+            2024
+          ]
+        },
+        "y": {
+          "grid": true,
+          "label": "Billion-dollar disasters"
+        },
+        "marks": [
+          {
+            "type": "barY",
+            "x": "year",
+            "y": "events",
+            "fill": "#b45309"
+          },
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "y": 0
+              }
+            ],
+            "y": "y"
+          }
+        ]
+      }
+    }
+  ]
+}
