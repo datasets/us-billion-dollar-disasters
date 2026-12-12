@@ -215,14 +215,6 @@
             "stroke": "#b45309"
           },
           {
-            "type": "dot",
-            "x": "year",
-            "y": "events",
-            "fill": "#b45309",
-            "stroke": "#b45309",
-            "r": 2.5
-          },
-          {
             "type": "text",
             "staticData": [
               {
