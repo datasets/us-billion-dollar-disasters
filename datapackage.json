@@ -1,7 +1,7 @@
 {
   "name": "us-billion-dollar-disasters",
   "title": "US Billion-Dollar Weather and Climate Disasters, 1980 to 2024",
-  "description": "Every US weather and climate disaster that cost at least $1 billion (in 2024 dollars) from 1980 to 2024, from NOAA: 403 events costing $2.9 trillion and 16,900 lives. The US had 27 in 2024, against three a year in the 1980s; hurricanes are a sixth of the events but half the cost.",
+  "description": "Every US weather and climate disaster that cost at least $1 billion (in 2024 dollars) from 1980 to 2024, from NOAA: 403 events costing $2.9 trillion and 16,900 lives. The US had 27 in 2024, against three a year in the 1980s; tropical cyclones are a sixth of the events but half the cost.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -180,7 +180,7 @@
     {
       "name": "events-per-year",
       "title": "The US had 27 billion-dollar weather disasters in 2024, against three a year in the 1980s",
-      "description": "Number of US weather and climate disasters costing at least $1 billion in 2024 dollars, by year they began, 1980 to 2024 (NOAA). They averaged 3.3 a year in the 1980s and 23 a year in 2020-2024; 2023 and 2024 had 27 each.",
+      "description": "Number of US weather and climate disasters costing at least $1 billion in 2024 dollars, by the year they began, 1980 to 2024 (NOAA). They averaged 3.3 a year in the 1980s and 23 a year in 2020-2024; 2023 and 2024 had 27 each by start year (NOAA counts 28 for 2023).",
       "resourceName": "by-year",
       "specType": "plot",
       "spec": {

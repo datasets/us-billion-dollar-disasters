@@ -13,7 +13,11 @@ if not lines[0].startswith("Weather and Climate Billion-Dollar Disasters") or "m
     sys.exit("build: unexpected preamble")
 src = list(csv.DictReader(lines[2:]))
 TYPES = ["Drought", "Flooding", "Freeze", "Severe Storm", "Tropical Cyclone", "Wildfire", "Winter Storm"]
-iso = lambda d: f"{d[:4]}-{d[4:6]}-{d[6:]}"
+from datetime import date
+import math
+
+def iso(d):
+    return date(int(d[:4]), int(d[4:6]), int(d[6:])).isoformat()  # raises on an impossible date
 events = []
 for r in src:
     if r["Disaster"] not in TYPES:
@@ -21,6 +25,8 @@ for r in src:
     e = {"name": r["Name"], "type": r["Disaster"], "start_date": iso(r["Begin Date"]), "end_date": iso(r["End Date"]),
          "year": int(r["Begin Date"][:4]), "cost_usd_m_cpi_adjusted": float(r["CPI-Adjusted Cost"]),
          "cost_usd_m_unadjusted": float(r["Unadjusted Cost"]), "deaths": int(r["Deaths"])}
+    if not all(math.isfinite(e[k]) for k in ("cost_usd_m_cpi_adjusted", "cost_usd_m_unadjusted")):
+        sys.exit(f"build: non-finite cost {e}")
     if e["end_date"] < e["start_date"] or e["cost_usd_m_cpi_adjusted"] < 1000 or e["cost_usd_m_unadjusted"] <= 0 or e["deaths"] < 0:
         sys.exit(f"build: bad event {e}")
     events.append(e)
@@ -37,7 +43,7 @@ for e in events:
 cols = ["year", "events", "cost_usd_bn_cpi_adjusted", "deaths"] + [t.lower().replace(" ", "_") + "_events" for t in TYPES]
 rows = [{"year": y, "events": int(a["events"]), "cost_usd_bn_cpi_adjusted": round(a["cost"] / 1000, 1), "deaths": int(a["deaths"]),
          **{t.lower().replace(" ", "_") + "_events": int(a[t]) for t in TYPES}} for y, a in agg.items()]
-if sum(r["events"] for r in rows) != len(events) or len(events) < 400:
+if sum(r["events"] for r in rows) != len(events) or len(events) != 403:
     sys.exit("build: event count")
 
 def write(name, cols, objs):
